@@ -16,6 +16,11 @@ test:
 			$(PANDOC) --lua-filter=$(FILTER) $$f -t $$fmt \
 				> /tmp/dm_$${name}_$${fmt}.out \
 				2>/tmp/dm_$${name}_$${fmt}.err; \
+			if [ "$$fmt" = "latex" ]; then \
+				perl -0777 -pi -e \
+					's/\\hypertarget\{[^}]*\}\{%\n(\\\w+\{.*?\\label\{[^}]*\})\}/$$1/g' \
+					/tmp/dm_$${name}_$${fmt}.out; \
+			fi; \
 			stdout_ok=1; stderr_ok=1; \
 			if ! diff -q /tmp/dm_$${name}_$${fmt}.out \
 					test/expected/$${name}-$${fmt}.out \

@@ -17,6 +17,10 @@ Maintained by [plbarrio](https://github.com/plbarrio).
 
 Pandoc >= 2.19.1 · Quarto >= 1.4.0 (for Quarto usage)
 
+Typst *output* needs Pandoc >= 3.1.3 (Pandoc's Typst writer didn't exist
+before that) — CI tests against 3.1.3 and latest for this reason, even
+though the filter's own Lua code only requires 2.19.1.
+
 ## Usage
 
 ### Plain Pandoc
