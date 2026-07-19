@@ -1,0 +1,3 @@
+% draft-mark.ctx — ConTeXt setup for the draft-mark demo
+\definehighlight[draftmark][style=\tfx, color=gray]
+\setupbodyfont[pagella, 11pt]

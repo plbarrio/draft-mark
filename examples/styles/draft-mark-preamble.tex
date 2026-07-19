@@ -1,0 +1,8 @@
+% draft-mark-preamble.tex — LaTeX preamble for the draft-mark demo
+
+\usepackage{xcolor}
+\usepackage{fontspec}
+\setmainfont[Ligatures=TeX]{TeX Gyre Pagella}
+
+% DraftMark — margin note, no layout impact
+\newcommand{\DraftMark}[1]{\marginpar{\color{gray}\ttfamily\small #1}}

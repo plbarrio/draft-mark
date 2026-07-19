@@ -1,0 +1,5 @@
+\startsectionlevel[title={Heading},reference={heading}]
+
+Just a paragraph.
+
+\stopsectionlevel

@@ -1,0 +1,5 @@
+= Heading
+<heading>
+#place(right, dy: -1em, text(size: 0.8em, fill: gray, [chapter-mark]))
+
+Just a paragraph.

@@ -1,0 +1,5 @@
+\section{Heading}\label{heading}
+
+\marginpar{\color{gray}\ttfamily\small chapter-mark}
+
+Just a paragraph.

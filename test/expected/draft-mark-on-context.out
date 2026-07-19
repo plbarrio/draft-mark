@@ -1,0 +1,7 @@
+\startsectionlevel[title={Heading},reference={heading}]
+
+\draftmark{rc1}
+
+Just a paragraph.
+
+\stopsectionlevel

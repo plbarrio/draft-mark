@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this filter, please cite it."
+authors:
+  - family-names: "Barrio"
+    given-names: "Pedro Luis"
+title: "draft-mark.lua"
+version: 0.1.0
+date-released: 2026-07-19
+url: "https://github.com/plbarrio/draft-mark"
+license: GPL-3.0-or-later
+abstract: >
+  Pandoc Lua filter that adds a visible draft mark to document output.
+  Reads a mark string from the document's own metadata and inserts it
+  after the first heading when a global show flag is on, so editorial
+  revision status (draft, rc1, reviewed...) can be tracked per document
+  and toggled on or off for review vs. production builds without
+  touching the source files. Renders as a native Div for HTML/EPUB and
+  as a margin note for LaTeX, ConTeXt, and Typst.
+keywords:
+  - pandoc
+  - lua-filter
+  - latex
+  - context
+  - typst
+  - html
+  - epub
+  - markdown
+  - publishing
+  - editorial
