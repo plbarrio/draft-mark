@@ -117,6 +117,17 @@ end
 --- conversion (Div is already rendered natively); json/native (used by
 --- collection.lua's per-source pass) are left untouched on purpose.
 ---
+--- The mark is the user's own text, so it goes out as a Str between two raw
+--- fragments rather than pasted into one string. Interpolating it lets any
+--- character that means something in the target format break the output
+--- instead of appearing in it: a `}` ends \marginpar early, a `]` closes
+--- Typst's content block. Kept apart, Pandoc escapes it per format.
+local WRAPPERS = {
+  latex   = { '\\marginpar{\\color{gray}\\ttfamily\\small ', '}' },
+  context = { '\\draftmark{',                                '}' },
+  typst   = { '#place(right, dy: -1em, text(size: 0.8em, fill: gray, [', ']))' },
+}
+
 --- @param div pandoc.Div
 --- @return pandoc.Block|nil
 local function render_mark(div)
@@ -125,23 +136,14 @@ local function render_mark(div)
   local mark = div.attributes['mark']
   if not mark then return nil end
 
-  if FORMAT == 'latex' then
-    return pandoc.Para(pandoc.Inlines({
-      pandoc.RawInline('latex', '\\marginpar{\\color{gray}\\ttfamily\\small ' .. mark .. '}')
-    }))
+  local wrapper = WRAPPERS[FORMAT]
+  if not wrapper then return nil end
 
-  elseif FORMAT == 'context' then
-    return pandoc.Para(pandoc.Inlines({
-      pandoc.RawInline('context', '\\draftmark{' .. mark .. '}')
-    }))
-
-  elseif FORMAT == 'typst' then
-    return pandoc.Para(pandoc.Inlines({
-      pandoc.RawInline('typst', '#place(right, dy: -1em, text(size: 0.8em, fill: gray, [' .. mark .. ']))')
-    }))
-  end
-
-  return nil
+  return pandoc.Para(pandoc.Inlines({
+    pandoc.RawInline(FORMAT, wrapper[1]),
+    pandoc.Str(mark),
+    pandoc.RawInline(FORMAT, wrapper[2]),
+  }))
 end
 
 
